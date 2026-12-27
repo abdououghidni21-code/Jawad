@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هدية خاصة إلى جواد</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #2c1e38 0%, #14111a 60%, #0d0b12 100%);
+      color: #f5f0fa;
+      font-family: "Tajawal", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(34, 27, 46, 0.94);
+      border: 1px solid rgba(245, 196, 105, 0.35);
+      border-top: 3px solid #f5c469;
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 196, 105, 0.5);
+      color: #f5c469;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      color: #e04f7b;
+    }
+
+    .desc {
+      font-size: 15px;
+      color: #d6cce2;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .gift-emoji {
+      font-size: 62px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 250px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e04f7b, #a82450);
+      color: #fff;
+      font-family: "Tajawal", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(224, 79, 123, 0.5);
+      animation: pop 0.4s ease forwards;
+    }
+
+    .reveal.show {
+      display: block;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(0.88);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .cat-art {
+      font-size: 74px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .punchline {
+      font-size: 32px;
+      font-weight: 800;
+      color: #f5c469;
+      margin-bottom: 6px;
+    }
+
+    .sub-joke {
+      font-size: 15px;
+      color: #f2e8f8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">مفاجأة رسمية • إلى جواد</div>
+    <h1>خليتلك حاجة شبابة يا <span class="name">جواد</span></h1>
+    <p class="desc">ما تحكيلها لحتى واحد، غير افتح الهدية وشوف وش جبتلك.</p>
+
+    <div class="gift-emoji" id="giftEmoji">🎁</div>
+    <br>
+    <button class="btn" id="openBtn" type="button">افتح الهدية</button>
+
+    <div class="reveal" id="revealBox">
+      <div class="cat-art">😼🐾</div>
+      <div class="punchline">يدك فيه يا جواد!</div>
+      <p class="sub-joke">بصحتك المقلب يا صاحبي 😂</p>
+    </div>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const revealBox = document.getElementById("revealBox");
+    const giftEmoji = document.getElementById("giftEmoji");
+
+    openBtn.addEventListener("click", () => {
+      revealBox.classList.add("show");
+      giftEmoji.textContent = "😹";
+      openBtn.textContent = "تعيش وتاكل غيرها";
+    });
+  </script>
+</body>
+</html>
