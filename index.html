@@ -1,163 +1,112 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>هدية خاصة إلى جواد</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #2c1e38 0%, #14111a 60%, #0d0b12 100%);
-      color: #f5f0fa;
-      font-family: "Tajawal", sans-serif;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(34, 27, 46, 0.94);
-      border: 1px solid rgba(245, 196, 105, 0.35);
-      border-top: 3px solid #f5c469;
-      border-radius: 26px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 196, 105, 0.5);
-      color: #f5c469;
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-
-    .name {
-      color: #e04f7b;
-    }
-
-    .desc {
-      font-size: 15px;
-      color: #d6cce2;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    .gift-emoji {
-      font-size: 62px;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .btn {
-      width: 100%;
-      max-width: 250px;
-      padding: 14px 22px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #e04f7b, #a82450);
-      color: #fff;
-      font-family: "Tajawal", sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .reveal {
-      display: none;
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(224, 79, 123, 0.5);
-      animation: pop 0.4s ease forwards;
-    }
-
-    .reveal.show {
-      display: block;
-    }
-
-    @keyframes pop {
-      from {
-        opacity: 0;
-        transform: scale(0.88);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    .cat-art {
-      font-size: 74px;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .punchline {
-      font-size: 32px;
-      font-weight: 800;
-      color: #f5c469;
-      margin-bottom: 6px;
-    }
-
-    .sub-joke {
-      font-size: 15px;
-      color: #f2e8f8;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy of Yaqeen</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03030d;color:#fff;font-family:Arial,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  .panel{position:fixed;z-index:2;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;pointer-events:none}
+  h1{font-size:clamp(34px,8vw,76px);letter-spacing:5px;margin:0 0 10px;text-shadow:0 0 18px #a58cff,0 0 45px #6c55ff}
+  p{color:#d8d3ff;margin:0 0 22px;font-size:clamp(14px,3vw,18px)}
+  .controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+  input,button{border:1px solid #9a8cff88;border-radius:999px;padding:13px 18px;font-size:15px}
+  input{background:#100e27;color:white;outline:none;width:min(230px,65vw);text-align:center}
+  button{background:linear-gradient(120deg,#715cff,#bd70ff);color:white;font-weight:bold;cursor:pointer}
+  .hint{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#aaa4d4;font-size:12px;z-index:2;pointer-events:none}
+  .hidden{display:none}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="badge">مفاجأة رسمية • إلى جواد</div>
-    <h1>خليتلك حاجة شبابة يا <span class="name">جواد</span></h1>
-    <p class="desc">ما تحكيلها لحتى واحد، غير افتح الهدية وشوف وش جبتلك.</p>
-
-    <div class="gift-emoji" id="giftEmoji">🎁</div>
-    <br>
-    <button class="btn" id="openBtn" type="button">افتح الهدية</button>
-
-    <div class="reveal" id="revealBox">
-      <div class="cat-art">😼🐾</div>
-      <div class="punchline">يدك فيه يا جواد!</div>
-      <p class="sub-joke">بصحتك المقلب يا صاحبي 😂</p>
-    </div>
-  </main>
-
-  <script>
-    const openBtn = document.getElementById("openBtn");
-    const revealBox = document.getElementById("revealBox");
-    const giftEmoji = document.getElementById("giftEmoji");
-
-    openBtn.addEventListener("click", () => {
-      revealBox.classList.add("show");
-      giftEmoji.textContent = "😹";
-      openBtn.textContent = "تعيش وتاكل غيرها";
-    });
-  </script>
+<canvas id="space"></canvas>
+<div class="panel" id="intro">
+  <h1>Yaqeen</h1>
+  <p>مجرة صُنعت من النجوم باسم يقين</p>
+  <div class="controls">
+    <button id="create">شكّلي المجرة ✨</button>
+  </div>
+</div>
+<div class="panel hidden" id="result">
+  <h1 id="name">يقين</h1>
+  <p>Somewhere in this universe, a star shines with your name.</p>
+  <div class="controls">
+    <input id="custom" maxlength="18" placeholder="اكتب اسماً آخر">
+    <button id="again">اصنع المجرة</button>
+  </div>
+</div>
+<div class="hint">حرّك المؤشر أو المس الشاشة لتتحرك النجوم</div>
+<script>
+const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');
+let w,h,dpr,stars=[],targets=[],forming=false,started=false,word='يقين',pointer={x:-9999,y:-9999};
+function resize(){
+ dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(1500,Math.floor(w*h/650))},()=>({
+  x:Math.random()*w,y:Math.random()*h,z:Math.random()*1.8+.2,
+  a:Math.random()*Math.PI*2,s:Math.random()*1.4+.2,
+  tx:Math.random()*w,ty:Math.random()*h
+ }));
+}
+addEventListener('resize',resize);resize();
+function makeTargets(text){
+ const off=document.createElement('canvas'),o=off.getContext('2d');
+ off.width=Math.min(w,1000);off.height=Math.min(h,500);
+ const size=Math.min(off.width/(text.length*.72),off.height*.48);
+ o.fillStyle='white';o.textAlign='center';o.textBaseline='middle';
+ o.font=`bold ${size}px Arial`;o.fillText(text,off.width/2,off.height/2);
+ const data=o.getImageData(0,0,off.width,off.height).data,pts=[];
+ for(let y=0;y<off.height;y+=4)for(let x=0;x<off.width;x+=4){
+  if(data[(y*off.width+x)*4+3]>100)pts.push({x:x-off.width/2+w/2,y:y-off.height/2+h/2});
+ }
+ return pts;
+}
+function form(text){
+ word=text||'يقين';targets=makeTargets(word);
+ stars.forEach((s,i)=>{
+  const p=targets[i%Math.max(1,targets.length)];
+  s.tx=p?p.x:Math.random()*w;s.ty=p?p.y:Math.random()*h;
+ });
+ forming=true;started=true;
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('result').classList.remove('hidden');
+ document.getElementById('name').textContent=word;
+}
+document.getElementById('create').onclick=()=>form('يقين');
+document.getElementById('again').onclick=()=>form(document.getElementById('custom').value.trim()||'يقين');
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const bg=ctx.createRadialGradient(w*.5,h*.48,10,w*.5,h*.48,Math.max(w,h)*.7);
+ bg.addColorStop(0,'#171039');bg.addColorStop(.48,'#09091d');bg.addColorStop(1,'#02020a');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ // distant nebula clouds
+ for(let i=0;i<7;i++){
+  const x=w*(.15+i*.12),y=h*(.25+(i%3)*.22);
+  const g=ctx.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.18);
+  g.addColorStop(0,'rgba(104,75,190,.075)');g.addColorStop(1,'rgba(50,30,100,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ }
+ stars.forEach((s,i)=>{
+  if(forming){s.x+=(s.tx-s.x)*.045;s.y+=(s.ty-s.y)*.045;}
+  else {s.a+=.002;s.x+=Math.sin(s.a)*.12;s.y+=Math.cos(s.a*.7)*.1;}
+  const dx=s.x-pointer.x,dy=s.y-pointer.y,dist=Math.hypot(dx,dy);
+  if(dist<85&&dist>0){s.x+=dx/dist*1.1;s.y+=dy/dist*1.1;}
+  const tw=.55+.45*Math.sin(Date.now()*.0015+i);
+  ctx.beginPath();ctx.arc(s.x,s.y,s.z*(forming?1.35:1),0,Math.PI*2);
+  ctx.fillStyle=`rgba(${forming?'220,207,255':'190,190,255'},${.45+tw*.5})`;ctx.shadowBlur=forming?12:4;ctx.shadowColor='#a78bff';ctx.fill();ctx.shadowBlur=0;
+ });
+ if(forming){
+  // luminous sweep around the name
+  const t=Date.now()*.00025;
+  ctx.beginPath();ctx.ellipse(w/2,h/2,Math.min(w*.42,420),Math.min(h*.25,150),-.12,0,Math.PI*2);
+  ctx.strokeStyle=`rgba(164,137,255,${.12+.08*Math.sin(t)})`;ctx.lineWidth=1.5;ctx.stroke();
+ }
+ requestAnimationFrame(draw);
+}
+canvas.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY});
+canvas.addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999});
+draw();
+</script>
 </body>
 </html>
